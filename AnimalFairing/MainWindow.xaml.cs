@@ -32,7 +32,6 @@ namespace AnimalFairing
 
             timer.Interval = TimeSpan.FromSeconds(.1);
             timer.Tick += Timer_Tick;
-            SetUpGame();
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -72,6 +71,7 @@ namespace AnimalFairing
                     animalEmoji.RemoveAt(index);
                 }
             }
+            TimeTextBlock.Text = "0.0s";
             timer.Start();
             tenthsOfSecondsElapsed = 0;
             matchesFound = 0;
@@ -103,7 +103,7 @@ namespace AnimalFairing
 
         private void TimeTextBlock_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            if (matchesFound == 8)
+            if (matchesFound == 8 || !timer.IsEnabled)
             {
                 SetUpGame();
             }
